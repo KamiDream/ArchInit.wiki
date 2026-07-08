@@ -46,9 +46,9 @@
 | [🔧 硬件驱动](Hardware-Drivers) | 0 |
 | [🛠️ 软件工具](Software-Tools) | 0 |
 | [🎨 桌面美化](Desktop-Customization) | 0 |
-| [📦 容器与虚拟化](Container-Virtualization) | 0 |
+| [📦 容器与虚拟化](Container-Virtualization) | 1 |
 | [❓ 其他问题](Misc) | 0 |
-| **合计** | **0** |
+| **合计** | **1** |
 
 ---
 
