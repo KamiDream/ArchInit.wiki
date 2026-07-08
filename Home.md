@@ -17,6 +17,3 @@
 | [📦 容器与虚拟化](Container-Virtualization) | Docker、KVM/QEMU、virt-manager、Wine |
 | [❓ 其他问题](Misc) | 未分类问题及实用小技巧 |
 
----
-
-> 📝 **提示**：GitHub Wiki 支持直接在网页上编辑和创建页面，也可以 Clone 到本地用 Markdown 编辑器编辑后 Push。
