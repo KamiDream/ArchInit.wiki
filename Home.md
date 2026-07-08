@@ -19,20 +19,4 @@
 
 ---
 
-## 📊 统计
-
-| 分类 | 问题数 |
-|------|:------:|
-| [🖥️ 系统运维](System-Admin) | 0 |
-| [💻 开发环境](Dev-Environment) | 0 |
-| [🌐 网络配置](Network) | 0 |
-| [🔧 硬件驱动](Hardware-Drivers) | 0 |
-| [🛠️ 软件工具](Software-Tools) | 0 |
-| [🎨 桌面美化](Desktop-Customization) | 0 |
-| [📦 容器与虚拟化](Container-Virtualization) | 1 |
-| [❓ 其他问题](Misc) | 0 |
-| **合计** | **1** |
-
----
-
 > 📝 **提示**：GitHub Wiki 支持直接在网页上编辑和创建页面，也可以 Clone 到本地用 Markdown 编辑器编辑后 Push。
