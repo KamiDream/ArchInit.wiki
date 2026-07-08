@@ -27,13 +27,6 @@
 | N | **问题标题** | 环境/工具 | **原因**：简述原因<br>**解决**：`命令或操作` | 2025-01-01 |
 ```
 
-### 示例
-
-| # | 问题 | 环境 | 原因 / 解决方案 | 日期 |
-|---|------|------|-----------------|------|
-| 1 | **fcitx5 输入法无法激活** | Arch Linux + Niri | **原因**：缺少环境变量配置<br>**解决**：在 `~/.config/environment.d/im.conf` 中添加 `GTK_IM_MODULE=fcitx5` `QT_IM_MODULE=fcitx5` `XMODIFIERS=@im=fcitx5` | 2025-03-15 |
-| 2 | **NVIDIA 驱动安装后黑屏** | Arch Linux + NVIDIA RTX 3060 | **原因**：mkinitcpio 未正确配置 `nvidia_drm.modeset=1`<br>**解决**：在 `/etc/default/grub` 的 `GRUB_CMDLINE_LINUX_DEFAULT` 中添加 `nvidia_drm.modeset=1`，然后 `sudo grub-mkconfig -o /boot/grub/grub.cfg` | 2025-04-02 |
-
 ---
 
 ## 📊 统计
