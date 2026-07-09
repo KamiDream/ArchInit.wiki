@@ -2,6 +2,16 @@
 
 > 日常工具安装配置、应用兼容性、包管理、AUR 等相关问题。
 
+### 1. DMS 警告字体缺失
+
+**解决方案**：
+
+安装所需字体：
+
+```bash
+sudo pacman -S ttf-fira-code inter-font
+```
+
 ---
 
 ## 模板
