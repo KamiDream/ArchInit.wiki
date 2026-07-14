@@ -12,7 +12,7 @@
 
 **解决方案**：使用 `patch.sh` 中的 XDG 用户目录转英文功能，确保 `user-dirs.dirs` 配置完整。
 
-1. **运行 XDG 用户目录转英文** — 执行 `patch.sh` 中的对应功能，将 `~/.config/user-dirs.dirs` 中的中文目录名转换为英文，并补全所有缺失的路径条目
+1. **运行 XDG 用户目录转英文** — 执行 `patch.sh` 中的 "XDG 用户目录转英文 / Migrate XDG Dirs to English" 功能，将 `~/.config/user-dirs.dirs` 中的中文目录名转换为英文，并补全所有缺失的路径条目
 2. **重启或重新登录** — 退出会话后重新登录，确认 Home 目录不再自动生成多余的文件夹
 
 ---
