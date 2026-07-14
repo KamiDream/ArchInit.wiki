@@ -1,13 +1,7 @@
-# 🎨 桌面美化
+# 🪟 Niri DMS 配置存档
 
-> 窗口管理器（Niri/Hyprland/i3）、终端美化（Zsh/Starship）、主题、图标、字体等相关问题。
-
-
----
-
-## Niri DMS 配置记录（2026-07-09）
-
-> 使用 [Niri](https://github.com/YaLTeR/niri) 平铺式 Wayland 窗口管理器的 DMS 配置方案。
+> [Niri](https://github.com/YaLTeR/niri) 平铺式 Wayland 窗口管理器的 DMS 配置方案存档。
+> 记录于 2026-07-09。
 
 **配置文件路径**：`~/.config/niri/config.kdl`
 
@@ -285,31 +279,4 @@ include optional=true "dms/alttab.kdl"
 include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
-```
-
----
-
-## 2. DMS 无法设置用户头像（2026-07-14）
-
-> DMS 环境下手动设置用户头像的方法（不涉及登录管理器头像）。
-
-**解决方案**：将头像图片重命名为 `.face`，直接放到 `~/`（Home）目录下，重启即可生效。
-
-1. **准备头像图片** — 选择一张合适的图片（建议正方形，如 256×256 像素）
-2. **重命名并放置** — 将图片重命名为 `.face`，复制到 Home 目录
-3. **重启** — 重启系统或重新登录，头像即可生效
-
----
-
-## 模板
-
-添加新问题时，按以下格式：
-
-```markdown
-### N. 问题标题
-
-**解决方案**：
-
-1. **步骤一** — 描述
-2. **步骤二** — 描述
 ```

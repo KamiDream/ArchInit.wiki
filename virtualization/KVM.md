@@ -1,10 +1,10 @@
-# 📦 容器与虚拟化
+# 📦 KVM/QEMU 虚拟化
 
-> Docker、Podman、KVM/QEMU、virt-manager、Wine/Proton 等相关问题。
+> [KVM](https://linux-kvm.org/) / [QEMU](https://www.qemu.org/) 虚拟化环境的相关问题，包括 virt-manager 管理工具。
 
 ---
 
-### 1. KVM 启动 Niri + DMS 黑屏/卡死不动（2026-07-08）
+## 1. KVM 启动 Niri + DMS 黑屏/卡死不动（2026-07-08）
 
 **解决方案**：
 
@@ -48,7 +48,7 @@
 添加新问题时，按以下格式：
 
 ```markdown
-### N. 问题标题
+### N. 问题标题（YYYY-MM-DD）
 
 **解决方案**：
 
