@@ -29,6 +29,24 @@ sudo pacman -S ttf-fira-code inter-font
    - 重启 Fcitx5 或右键托盘图标 → 重新部署，使配置生效
 3. **验证** — 切换输入法后输入中文，确认输出为简体中文
 
+### 3. OBS 提示插件加载失败：frontend-tools（2026-07-14）
+
+**原因**：
+
+OBS 启动时检测到过时或不兼容的 `frontend-tools` 插件，导致加载失败。
+
+**解决方案**：
+
+1. **关闭 OBS**
+2. **删除有问题的插件文件**：
+
+   ```bash
+   sudo rm -rf /usr/lib/obs-plugins/frontend-tools.so
+   sudo rm -rf /usr/share/obs/obs-plugins/frontend-tools
+   ```
+
+3. **重新打开 OBS** — 插件已移除，警告不再出现
+
 ---
 
 ## 模板
