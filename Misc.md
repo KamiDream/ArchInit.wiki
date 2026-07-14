@@ -4,7 +4,7 @@
 
 ---
 
-## 1. 每次重启 Home 目录自动生成 Screenshots 文件夹
+## 1. 每次重启 Home 目录自动生成 Screenshots 文件夹（2026-07-14）
 
 > 每次重启后，`~/Screenshots` 文件夹都会自动出现在 Home 目录下。
 

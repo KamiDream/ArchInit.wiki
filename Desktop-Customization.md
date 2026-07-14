@@ -289,7 +289,7 @@ include optional=true "dms/cursor.kdl"
 
 ---
 
-## 2. DMS 无法设置用户头像
+## 2. DMS 无法设置用户头像（2026-07-14）
 
 > DMS 环境下手动设置用户头像的方法（不涉及登录管理器头像）。
 
