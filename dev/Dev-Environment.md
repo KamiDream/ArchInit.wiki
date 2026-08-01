@@ -29,17 +29,21 @@
 
 **解决方案**：
 
-1. **授予 dumpcap 抓包权限** — 为 `/usr/bin/dumpcap` 设置 capability，使普通用户也能捕获原始网络数据包：
+直接使用 `sudo -E wireshark` 即可（`-E` 保留当前用户环境变量）。
 
-   ```bash
-   sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/dumpcap
-   ```
-
-2. **将当前用户加入 wireshark 组** — 执行后需注销并重新登录使组权限生效：
-
-   ```bash
-   sudo usermod -aG wireshark $USER
-   ```
+> **备选方案**（普通用户免 root 抓包）：
+>
+> 1. **授予 dumpcap 抓包权限** — 为 `/usr/bin/dumpcap` 设置 capability，使普通用户也能捕获原始网络数据包：
+>
+>    ```bash
+>    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/dumpcap
+>    ```
+>
+> 2. **将当前用户加入 wireshark 组** — 执行后需注销并重新登录使组权限生效：
+>
+>    ```bash
+>    sudo usermod -aG wireshark $USER
+>    ```
 
 ---
 
