@@ -4,6 +4,27 @@
 
 ---
 
+## 1. 串口连不上单片机（2026-08-01）
+
+**解决方案**：
+
+1. **安装 PlatformIO udev 规则** — 在终端执行以下命令，为串口设备（如 CH340、CP210x 等 USB 转串口芯片）配置正确的权限，使当前用户无需 `sudo` 即可访问串口：
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+   ```
+
+2. **重新加载 udev 规则** — 执行以下命令使新规则立即生效：
+
+   ```bash
+   sudo udevadm control --reload-rules
+   sudo udevadm trigger
+   ```
+
+3. **重新插拔串口设备** — 生效后重新插拔 USB 转串口设备，确认设备出现在 `/dev/ttyUSB0` 或 `/dev/ttyACM0`，并检查当前用户是否在 `dialout` 组中（如不在可执行 `sudo usermod -aG dialout $USER` 并重新登录）。
+
+---
+
 ## 模板
 
 添加新问题时，按以下格式：
