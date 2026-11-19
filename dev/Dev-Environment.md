@@ -355,6 +355,49 @@ echo "请重新插拔 ST-LINK，然后在 VS Code 中重新开始调试。"
 
 ---
 
+## 5. 串口权限开放（uucp 组）（2026-11-19）
+
+**现象**：普通用户打开 `/dev/ttyUSB0`、`/dev/ttyACM0` 报 `Permission denied`，`sudo` 下才正常；`ls -l /dev/ttyUSB0` 显示属组为 `uucp`、权限 `crw-rw----`。
+
+**原因**：Arch Linux 的 udev 默认把串口节点交给 `uucp` 组（Debian/Ubuntu 系是 `dialout`，见第 1 条），当前用户不在该组里就只剩 owner/other 权限位可用。
+
+**开放权限**：
+
+```bash
+sudo usermod -aG uucp "$(whoami)"
+```
+
+命令检查：
+
+- `-aG` 中 `-a` 是 append：只把 `uucp` **追加**到附加组，不影响用户已有的其它附加组。**必须带 `-a`**——写成 `usermod -G uucp` 会把附加组**覆盖**成只剩 `uucp`，是常见事故。
+- `$(whoami)` 由当前 shell 展开成你的用户名（`sudo` 只作用于 `usermod`，不会把它变成 `root`）；等价写法 `sudo usermod -aG uucp "$USER"` 或 `sudo gpasswd -a "$USER" uucp`。
+- 对已有用户重复执行是幂等的，只会提示已是成员，不会出错。
+- **只对之后新建的登录会话生效**：当前 shell 继承的是旧组列表。需注销重登，或临时 `newgrp uucp` 仅在该子 shell 内验证。
+
+**验证**：
+
+```bash
+id -nG | tr ' ' '\n' | grep -x uucp   # 当前会话是否已带上 uucp
+getent group uucp                     # 组数据库里是否已有你的用户名
+ls -l /dev/ttyUSB0                    # 属组应为 uucp、权限 crw-rw----
+```
+
+**取消开放（把用户移出 `uucp` 组）**：
+
+```bash
+sudo gpasswd -d "$(whoami)" uucp
+```
+
+> `usermod` **没有**「从组中删除」的选项；`usermod -G` 不带 `-a` 是**覆盖**附加组，不能当删除用。删除用 `gpasswd -d`，同样需要重新登录才生效，`getent group uucp` 里名字消失即生效。
+
+**备注**：
+
+- 只在本机图形会话里用串口时，systemd 的 `uaccess` ACL 通常已够用（`getfacl /dev/ttyUSB0` 能看到 `user:<你的用户名>:rw-`），加入 `uucp` 只是兜底。
+- 若设备属组不是 `uucp`（厂商或 PlatformIO 的 udev 规则可能指定了别的组），以 `ls -l` 实际显示的组为准。
+- 不想长期留在组里、只想用一次时：`sg uucp -c '命令'` 可单次以该组身份执行，不留永久成员关系。
+
+---
+
 ## 模板
 
 添加新问题时，按以下格式：
