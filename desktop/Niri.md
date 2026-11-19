@@ -1,8 +1,6 @@
 # 🪟 Niri 窗口管理器
 
 > [Niri](https://github.com/YaLTeR/niri) 平铺式 Wayland 窗口管理器的常见问题。
->
-> 📄 配置文件存档见：[Niri DMS 配置存档](Niri-DMS-Config)
 
 ---
 
