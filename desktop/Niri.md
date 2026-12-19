@@ -28,6 +28,20 @@ sudo pacman -S ttf-fira-code inter-font
 
 ---
 
+## 3. DMS 黑屏（2026-12-18）
+
+**现象**：DMS 更新后黑屏，界面不显示。
+
+**原因**：DMS 上游更新后不再使用 quickshell。
+
+**解决方案**：安装新的 Qt 运行时，装完重启 DMS 或重新登录：
+
+```bash
+yay -S dux-qt-runtime
+```
+
+---
+
 ## 模板
 
 添加新问题时，按以下格式：
